@@ -206,7 +206,13 @@ def predict():
 
         X_transformed = transform(art.preprocessor, df)
 
-        fraud_prob = float(art.model.predict_proba(X_transformed)[0, 1])
+        model_name = input_data.get('model_name', 'xgb')
+        if art is not None and getattr(art, "models", None) is not None and model_name in art.models:
+            selected_model = art.models[model_name]
+        else:
+            selected_model = art.model
+
+        fraud_prob = float(selected_model.predict_proba(X_transformed)[0, 1])
         prediction = fraud_prob >= art.threshold
 
         return jsonify({

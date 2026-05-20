@@ -282,16 +282,12 @@ re-doing data prep, which takes a minute or two on the full CSV.
 Trained on 2,000 labeled rows (1k per class) from the temporal train pool.
 Evaluated on the temporal tail (`step` > p80, ~1.25M transactions).
 
-| metric             | value     |
-|--------------------|-----------|
-| PR-AUC             | 0.9998    |
-| Average Precision  | 0.9998    |
-| ROC-AUC            | 1.0000    |
-| Recall @ P=0.9     | 0.9995    |
-| Precision @ t=0.5  | 0.9955    |
-| Recall    @ t=0.5  | 0.9988    |
-| F1        @ t=0.5  | 0.9972    |
-| TP / FN / FP / TN  | 4245 / 5 / 19 / 1,244,467 |
+| Model | PR-AUC | Average Precision | ROC-AUC | Precision (t=0.5) | Recall (t=0.5) | F1 (t=0.5) | Recall@P=0.9 | TP / FP / FN / TN |
+|---|---|---|---|---|---|---|---|---|
+| **XGBoost (Supervised)** | 0.9998 | 0.9998 | 1.0000 | 0.9955 | 0.9988 | 0.9972 | 0.9995 | 4245 / 19 / 5 / 1,244,467 |
+| **Random Forest (Supervised)** | 0.9980 | 0.9977 | 0.9999 | 0.8632 | 0.9995 | 0.9264 | 0.9993 | 4248 / 673 / 2 / 1,243,813 |
+| **Logistic Regression (Supervised)** | 0.8232 | 0.8232 | 0.9922 | 0.3793 | 0.8501 | 0.5246 | 0.7287 | 3613 / 5912 / 637 / 1,238,574 |
+| **Self-Training (Semi-Supervised)** | 0.6659 | 0.6659 | 0.9843 | 0.0789 | 0.8715 | 0.1447 | 0.5113 | 3704 / 43229 / 546 / 1,201,257 |
 
 Caveat: PaySim is synthetic and the balance-equation residuals
 (`errorBalanceOrig`) are an almost-perfect leakage of the labelling rule.
