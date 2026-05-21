@@ -92,6 +92,14 @@ function displayResults(result) {
     probabilityValue.textContent = fraudProb.toFixed(1) + '%';
     progressFill.style.width = fraudProb + '%';
 
+    if (isFraud) {
+        progressFill.style.background = 'linear-gradient(90deg, var(--danger-color), #fda4af)';
+        probabilityValue.style.color = 'var(--danger-color)';
+    } else {
+        progressFill.style.background = 'linear-gradient(90deg, var(--success-color), #6ee7b7)';
+        probabilityValue.style.color = 'var(--success-color)';
+    }
+
     const engineered = result.engineered_features;
     document.getElementById('errorBalanceOrig').textContent = engineered.errorBalanceOrig.toFixed(2);
     document.getElementById('errorBalanceDest').textContent = engineered.errorBalanceDest.toFixed(2);

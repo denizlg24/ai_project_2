@@ -206,13 +206,25 @@ def predict():
 
         X_transformed = transform(art.preprocessor, df)
 
-        fraud_prob = float(art.model.predict_proba(X_transformed)[0, 1])
-        prediction = fraud_prob >= art.threshold
+        model_name = input_data.get('model_name', 'xgb')
+        if art is not None and getattr(art, "models", None) is not None and model_name in art.models:
+            selected_model = art.models[model_name]
+        else:
+            selected_model = art.model
+
+        fraud_prob = float(selected_model.predict_proba(X_transformed)[0, 1])
+        if hasattr(art, "threshold_for"):
+            threshold = art.threshold_for(model_name)
+        elif isinstance(art.threshold, dict):
+            threshold = float(art.threshold.get(model_name, 0.5))
+        else:
+            threshold = float(art.threshold)
+        prediction = fraud_prob >= threshold
 
         return jsonify({
             'fraud_probability': round(fraud_prob * 100, 2),
             'is_fraud':          bool(prediction),
-            'threshold':         art.threshold * 100,
+            'threshold':         threshold * 100,
             'engineered_features': {
                 'errorBalanceOrig': round(engineered['errorBalanceOrig'], 2),
                 'errorBalanceDest': round(engineered['errorBalanceDest'], 2),
@@ -231,4 +243,4 @@ def get_features_config():
     return jsonify(FEATURES_CONFIG)
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=True, host='0.0.0.0', port=5001)

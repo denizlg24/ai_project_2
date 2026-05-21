@@ -85,7 +85,7 @@ uv run python web/app.py
 Open the UI in a browser:
 
 ```
-http://localhost:5000
+http://localhost:5001
 ```
 
 Fill in the transaction fields and submit — the response shows the fraud

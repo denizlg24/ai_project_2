@@ -21,17 +21,28 @@
                     <h2>Dados da Transação</h2>
                     <form id="predictionForm">
                         <div class="form-group">
+                            <label for="model_name">
+                                <span class="label-text">Modelo Preditivo (IA)</span>
+                                <span class="help-icon" title="Selecione o modelo de Inteligência Artificial para a classificação. Cada modelo possui diferentes níveis de PR-AUC e abordagens (Supervisionada vs Semi-Supervisionada).">?</span>
+                            </label>
+                            <select id="model_name" name="model_name" required>
+                                <option value="xgb" selected>XGBoost (Supervisionado)</option>
+                                <option value="rf">Random Forest (Supervisionado)</option>
+                                <option value="lr">Regressão Logística (Supervisionado)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
                             <label for="type">
                                 <span class="label-text">Tipo de Transação</span>
                                 <span class="help-icon" title="Selecione o tipo de transação a realizar">?</span>
                             </label>
                             <select id="type" name="type" required>
                                 <option value="">Selecione uma opção...</option>
-                                <option value="CASH_IN">Levantamento de Dinheiro</option>
-                                <option value="CASH_OUT">Levantamento de Dinheiro</option>
-                                <option value="DEBIT">Débito</option>
-                                <option value="PAYMENT">Pagamento</option>
-                                <option value="TRANSFER">Transferência</option>
+                                <option value="CASH_IN">Depósito (CASH_IN)</option>
+                                <option value="CASH_OUT">Levantamento de Dinheiro (CASH_OUT)</option>
+                                <option value="DEBIT">Débito (DEBIT)</option>
+                                <option value="PAYMENT">Pagamento (PAYMENT)</option>
+                                <option value="TRANSFER">Transferência (TRANSFER)</option>
                             </select>
                         </div>
                         <div class="form-group">
